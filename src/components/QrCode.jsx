@@ -1,48 +1,46 @@
-// QrCode — демо QR код (чыныгы маалымат эмес, жөн гана көрүнүшү үчүн).
-// 21x21 чакмактан турат: 3 бурчта "көз" белгилери + псевдо үлгү.
-export default function QrCode({ size = 120, color = "#0b1324" }) {
-  const N = 21;
-  const cell = size / N;
-  const cells = [];
+import { useMemo } from "react";
+import qrcode from "qrcode-generator";
 
-  // Чакмак "көз" (finder) аймагындабы?
-  const inFinder = (r, c) => {
-    const box = (br, bc) => r >= br && r < br + 7 && c >= bc && c < bc + 7;
-    return box(0, 0) || box(0, N - 7) || box(N - 7, 0);
-  };
+// QrCode — чыныгы, сканерленүүчү QR-код (ISO 18004 стандарты боюнча).
+// value — коддун ичиндеги текст же шилтеме.
+// background="none" болсо, фон тунук: QR көк тегеректин үстүндө турат.
+export default function QrCode({
+  value = "https://axmet.vercel.app",
+  size = 120,
+  color = "#0b1324",
+  background = "none",
+  quiet = 1, // QR айланасындагы бош талаа (модуль менен)
+}) {
+  const { path, count } = useMemo(() => {
+    const qr = qrcode(0, "M"); // 0 = версияны автоматтык тандоо, M = 15% каталарды оңдоо
+    qr.addData(value);
+    qr.make();
+    const n = qr.getModuleCount();
 
-  for (let r = 0; r < N; r++) {
-    for (let c = 0; c < N; c++) {
-      let on;
-      if (inFinder(r, c)) {
-        // "Көз" белгиси: сырткы алкак + ортодогу чарчы
-        const rr = r < 7 ? r : r - (N - 7);
-        const cc = c < 7 ? c : c - (N - 7);
-        const ring = rr === 0 || rr === 6 || cc === 0 || cc === 6;
-        const center = rr >= 2 && rr <= 4 && cc >= 2 && cc <= 4;
-        on = ring || center;
-      } else {
-        on = (r * 7 + c * 5) % 3 === 0; // туруктуу псевдо үлгү
-      }
-      if (on) {
-        cells.push(
-          <rect key={`${r}-${c}`} x={c * cell} y={r * cell} width={cell} height={cell} />
-        );
+    // Бардык караңгы модулдарды бир <path> ке чогултабыз — тез жана таза
+    let d = "";
+    for (let r = 0; r < n; r++) {
+      for (let c = 0; c < n; c++) {
+        if (qr.isDark(r, c)) d += `M${c + quiet} ${r + quiet}h1v1h-1z`;
       }
     }
-  }
+    return { path: d, count: n };
+  }, [value, quiet]);
+
+  const total = count + quiet * 2;
 
   return (
     <svg
       className="qr"
       width={size}
       height={size}
-      viewBox={`0 0 ${size} ${size}`}
-      fill={color}
+      viewBox={`0 0 ${total} ${total}`}
+      shapeRendering="crispEdges"
       role="img"
-      aria-label="QR код (демо)"
+      aria-label="QR-код"
     >
-      {cells}
+      {background !== "none" && <rect width={total} height={total} fill={background} />}
+      <path d={path} fill={color} />
     </svg>
   );
 }
