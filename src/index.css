@@ -1,0 +1,540 @@
+/* ===== Жалпы ===== */
+:root {
+  --bg: #0b1324;
+  --card: #141c30;
+  --card-2: #1b2540;
+  --blue: #2563eb;
+  --blue-soft: #7cc0ff;
+  --text: #eaf0fb;
+  --muted: #8ea3c4;
+}
+
+* { box-sizing: border-box; }
+
+/* Иконкалар. Түсү тексттин түсүнөн алынат (currentColor). */
+.ico {
+  width: 24px;
+  height: 24px;
+  flex: none;
+  color: inherit;
+}
+.ico--sm { width: 18px; height: 18px; }
+.ico--lg { width: 36px; height: 36px; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: -apple-system, "Segoe UI", Roboto, system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+button { font-family: inherit; cursor: pointer; }
+
+/* ===== ЭКРАН-ЗАМОК (ПИН-код) ===== */
+.lock {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 72px 24px 32px;
+  background: #232323;
+  text-align: center;
+}
+
+.lock__title {
+  margin: 0;
+  color: #5b9bea;
+  font-size: 22px;
+  font-weight: 600;
+}
+
+/* ПИН чекиттери — көк шакектер */
+.pin {
+  display: flex;
+  justify-content: center;
+  gap: 24px;
+  margin: 56px 0 12px;
+}
+.pin__dot {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 2px solid #5b9bea;
+  background: transparent;
+  transition: background 0.15s, border-color 0.15s;
+}
+.pin__dot--filled { background: #5b9bea; }
+.pin--error .pin__dot { border-color: #ff6b6b; }
+.pin--error .pin__dot--filled { background: #ff6b6b; }
+.pin--error { animation: shake 0.35s; }
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-8px); }
+  75% { transform: translateX(8px); }
+}
+
+.lock__msg {
+  margin: 0 0 28px;
+  min-height: 20px;
+  color: #a9a9a9;
+  font-size: 14px;
+}
+.lock__msg--error { color: #ff6b6b; }
+
+/* Клавиатура — тегерек баскычтар */
+.keypad {
+  width: 100%;
+  max-width: 320px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px 18px;
+}
+.key {
+  aspect-ratio: 1;
+  width: 100%;
+  border: none;
+  border-radius: 50%;
+  background: #121a2b;
+  color: #1d3b6b;
+  font-size: 30px;
+  font-weight: 600;
+  display: grid;
+  place-items: center;
+  transition: transform 0.08s, background 0.15s, color 0.15s;
+  -webkit-tap-highlight-color: transparent;
+}
+.key:active {
+  transform: scale(0.94);
+  background: #1a2640;
+  color: #5b9bea;
+}
+.key--action { color: #5b9bea; }
+.key__icon { display: block; }
+.key__icon--fp { width: 46%; height: 46%; }
+.key__icon--del { width: 38%; height: 38%; }
+
+.lock__forgot {
+  margin: 36px 0 0;
+  color: #cfcfcf;
+  font-size: 17px;
+}
+.lock__restore {
+  margin-top: 22px;
+  padding: 6px 10px;
+  border: none;
+  background: transparent;
+  color: #5b9bea;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+/* ===== НЕГИЗГИ ЭКРАН ===== */
+.app {
+  max-width: 480px;
+  margin: 0 auto;
+  padding: 16px 16px 90px;
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+.topbar__user {
+  background: none; border: none; color: var(--text);
+  font-size: 18px; font-weight: 600; padding: 0;
+  display: flex; align-items: center; gap: 4px;
+}
+.topbar__chev { color: var(--blue-soft); }
+.topbar__icons { display: flex; gap: 10px; }
+
+.iconbtn {
+  position: relative;
+  width: 40px; height: 40px;
+  border-radius: 50%;
+  border: none;
+  background: var(--card-2);
+  color: var(--blue-soft);
+  display: grid; place-items: center;
+}
+.iconbtn .ico { width: 20px; height: 20px; }
+.iconbtn__badge {
+  position: absolute; top: -2px; right: -2px;
+  background: #e5484d; color: #fff;
+  font-size: 11px; min-width: 16px; height: 16px;
+  border-radius: 8px; display: grid; place-items: center;
+}
+
+/* Промо */
+.promo {
+  display: flex; gap: 12px; overflow-x: auto;
+  margin-bottom: 16px;
+  scrollbar-width: none;
+  scroll-snap-type: x mandatory; /* бир карточкага такалып токтойт */
+}
+.promo::-webkit-scrollbar { display: none; }
+.promo__card {
+  flex: 0 0 46%;
+  border-radius: 18px;
+  overflow: hidden;              /* бурчтар тегиз кесилет */
+  /* background: #16365f;           сүрөт жүктөлгөнчө фон */
+  scroll-snap-align: start;
+  display: grid;
+  place-items: center;
+  color: #fff;
+  font-weight: 700;
+  font-size: 18px;
+  position: relative;
+  height: 112px;              /* текст-карточка үчүн гана */
+}
+/* Промо сүрөтү карточканы кемин кесип, толук көрүнөт */
+.promo__img {
+  width: 100%;
+  height: 124px;
+  display: block;
+  position: absolute;
+}
+
+/* Издөө */
+.search {
+  display: flex; align-items: center; gap: 10px;
+  background: var(--card);
+  border: 1px solid #22304f;
+  border-radius: 16px;
+  padding: 12px 14px;
+  margin-bottom: 16px;
+}
+.search__input {
+  flex: 1; background: none; border: none; outline: none;
+  color: var(--text); font-size: 16px;
+}
+.search__input::placeholder { color: var(--muted); }
+.search__icon, .search__qr { color: var(--blue-soft); }
+
+/* Чоң баскыч */
+.bigbtn {
+  width: 100%;
+  display: flex; align-items: center; gap: 10px;
+  background: linear-gradient(135deg, #3b82f6, #60a5fa);
+  color: #fff; border: none;
+  border-radius: 16px; padding: 18px 16px;
+  font-size: 17px; font-weight: 600;
+  margin-bottom: 22px;
+}
+.bigbtn__chev { margin-left: auto; }
+
+.section-title { font-size: 20px; margin: 0 0 12px; }
+
+/* Документтер */
+.docs { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 10px; }
+.doc {
+  height: 105px; border-radius: 16px; border: none;
+  padding: 14px; display: flex; flex-direction: column;
+  justify-content: space-between; align-items: flex-start;
+  color: var(--text); text-align: left;
+  overflow: hidden; /* картинка карточкадан чыгып кетпесин */
+}
+
+/* ID-карта: сүрөт карточканы толук каптайт, өлчөмү бирдей болот */
+.doc--id { padding: 0; position: relative; background: transparent; width: 100%; cursor: pointer; height: 100%; }
+.doc__img {
+  width: 100%;
+  height: 109%;
+  display: block;
+  position: absolute;
+  left: 0;
+  top: -3px;
+}
+.doc__chev { margin-top: 5px; }
+.doc--all { background: var(--card); color: var(--blue-soft); font-weight: 600; justify-content: center; align-items: center; flex-direction: row; }
+.doc__label { font-weight: 700; }
+.doc__pic { font-size: 34px; align-self: flex-end; }
+
+.linkrow {
+  width: 100%; background: none; border: none;
+  color: var(--blue-soft); font-size: 16px; font-weight: 600;
+  padding: 12px; margin-bottom: 18px;
+}
+
+/* Жашоо кырдаалдары */
+.grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.tile {
+  background: var(--card);
+  border: 1px solid #1f2b47;
+  border-radius: 16px;
+  padding: 16px;
+  text-align: left;
+  display: flex; flex-direction: column; gap: 6px;
+  color: var(--text);
+  min-height: 120px;
+}
+.tile__ico { color: var(--blue-soft); }
+.tile__img {
+  /* Сүрөттөрдүн айланасында бош орун көп — ошон үчүн чоң кутуча
+     жана терс margin: сүрөт чоңоёт, плитка анча өспөйт. */
+  width: 96px;
+  height: 96px;
+  margin: -16px 0 -12px -18px;
+  object-fit: contain;
+  display: block;
+}
+.tile__name { color: var(--blue-soft); font-weight: 600; }
+.tile__meta { color: var(--muted); font-size: 13px; margin-top: auto; }
+
+/* Астыңкы меню */
+.tabbar {
+  position: fixed;
+  left: 50%;
+  bottom: 16px;
+  transform: translateX(-50%);
+  width: calc(100% - 32px);
+  max-width: 420px;
+  background: #0f1c33;
+  border-radius: 9999px;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  padding: 10px 8px;
+  box-shadow:
+    0 0 0 1px rgba(80, 140, 255, 0.15),
+    0 8px 24px rgba(0, 0, 0, 0.45),
+    0 0 40px rgba(59, 130, 246, 0.12);
+  z-index: 100;
+}
+
+.tab {
+  background: none;
+  border: none;
+  color: #8b9bb8;
+  font-size: 12px;
+  font-weight: 500;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 6px 4px;
+  border-radius: 16px;
+  transition: color 0.2s ease;
+}
+
+.tab .ico {
+  width: 24px;
+  height: 24px;
+  color: inherit;
+}
+
+.tab--active {
+  color: #5b9aff;
+  font-weight: 600;
+}
+
+/* Лёгкое свечение у активного пункта */
+.tab--active .ico {
+  filter: drop-shadow(0 0 6px rgba(91, 154, 255, 0.55));
+}
+
+/* ===== ID-КАРТА БАРАКЧАСЫ ===== */
+.page {
+  max-width: 480px;
+  margin: 0 auto;
+  min-height: 100dvh;
+}
+
+/* Жогорку тилке: артка баскычы + борбордо аталыш */
+.pagebar {
+  position: relative;
+  display: flex;
+  align-items: center;
+  padding: 14px 16px;
+}
+.pagebar__back {
+  background: none;
+  border: none;
+  color: var(--text);
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+}
+.pagebar__back:active { background: var(--card-2); }
+.pagebar__back .ico { width: 26px; height: 26px; }
+.pagebar__title {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  margin: 0;
+  font-size: 20px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.page__body { padding: 24px 16px 40px; }
+
+/* Ак карта */
+.idcard {
+  position: relative;
+  background:
+    radial-gradient(120% 80% at 80% 100%, rgba(120, 190, 140, 0.18), transparent 60%),
+    radial-gradient(90% 70% at 0% 100%, rgba(120, 170, 210, 0.16), transparent 55%),
+    #fff;
+  color: #0b1324;
+  border-radius: 16px;
+  padding: 16px;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+  overflow: hidden;
+}
+.idcard__head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+.idcard__brand { display: flex; align-items: center; gap: 8px; }
+.idcard__emblem { width: 36px; height: 36px; flex: none; }
+.idcard__republic,
+.idcard__type {
+  font-size: 8.5px;
+  font-weight: 700;
+  line-height: 1.3;
+  color: #1b4ea0;
+}
+.idcard__type { text-align: right; }
+
+.idcard__fields { display: flex; flex-direction: column; gap: 9px; }
+.idf__label { font-size: 10px; color: #5b6472; }
+.idf__value { font-size: 15px; font-weight: 700; color: #0b1324; }
+
+/* 1-беттин ички түзүлүшү: фото + аты-жөнү */
+.idcard__body { display: flex; gap: 12px; }
+.idcard__left { width: 92px; flex: none; display: flex; flex-direction: column; gap: 8px; }
+.idcard__photo {
+  width: 92px;
+  height: 112px;
+  border-radius: 6px;
+  background: #e6e9ef;
+  display: grid;
+  place-items: center;
+  color: #9aa4b2;
+  overflow: hidden;
+}
+.idcard__photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.idcard__photo .ico { width: 54px; height: 54px; }
+.idcard__sign { font-size: 8px; color: #5b6472; line-height: 1.3; }
+.idcard__sign svg { display: block; width: 84px; height: 30px; margin-top: 2px; }
+
+.idcard__right { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 5px; }
+.idcard__right .idf__value { font-size: 13px; }
+
+/* Картанын бурчундагы номери (1 / 2) */
+.idcard__index {
+  position: absolute;
+  right: 14px;
+  bottom: 10px;
+  font-size: 18px;
+  font-weight: 800;
+  color: #0b1324;
+}
+
+/* ===== Свайп стопкасы =====
+   Кыймыл (transform/opacity/transition) JS'тен inline стиль менен берилет.
+   Бул жерде орду менен каттамы гана. */
+.swiper__stack {
+  position: relative;
+  touch-action: none; /* свайп баракчаны жылдырбасын */
+  user-select: none;
+  cursor: grab;
+}
+.swiper__stack:active { cursor: grabbing; }
+.idcard-img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 16px;
+  pointer-events: none;
+}
+.swipecard.is-active {
+  position: relative;
+}
+.swipecard.is-behind {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  pointer-events: none;
+}
+
+/* Чекиттер */
+.dots {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 22px;
+}
+.dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 9999px;
+  background: #3a4b73;
+  cursor: pointer;
+  transition: width 0.25s ease, background 0.25s ease;
+}
+.dot--active {
+  width: 22px;
+  background: var(--blue-soft);
+}
+
+/* ===== Астыңкы QR панели ===== */
+.page__body { padding-bottom: 200px; } /* карта панелдин астында калбасын */
+
+.qrsheet {
+  position: fixed;
+  left: 50%;
+  bottom: 0;
+  transform: translateX(-50%);
+  width: 100%;
+  max-width: 480px;
+  background: #161616;
+  border-radius: 28px 28px 0 0;
+  padding: 64px 16px calc(28px + env(safe-area-inset-bottom));
+  text-align: center;
+  z-index: 50;
+}
+
+/* Панелден өйдө чыгып турган тегерек выступ */
+.qrsheet__notch {
+  position: absolute;
+  top: -50px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 124px;
+  height: 124px;
+  border-radius: 50%;
+  background: #161616;
+  display: grid;
+  place-items: center;
+}
+
+/* Көк тегерек, ичинде ак QR */
+.qrcircle {
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  background: #1f6fd6;
+  display: grid;
+  place-items: center;
+}
+.qr { display: block; }
+
+.qrcap {
+  margin: 0;
+  color: #f2f2f2;
+  font-size: 18px;
+  font-weight: 500;
+}
+.img-2{
+  border-radius: 34px;
+}

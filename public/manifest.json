@@ -1,0 +1,19 @@
+{
+  "name": "Tunduk",
+  "short_name": "Кызматтар",
+  "description": "PWA окуу мисалы: экран-замок жана негизги бет (React)",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0b1324",
+  "theme_color": "#0b1324",
+  "icons": [
+    {
+      "src": "/icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
