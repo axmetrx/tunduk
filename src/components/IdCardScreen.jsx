@@ -1,6 +1,5 @@
 import BackHeader from "./BackHeader.jsx";
 import SwipeCards from "./SwipeCards.jsx";
-import QrCode from "./QrCode.jsx";
 import { ID_CARD } from "../data/content.js";
 
 // IdCardScreen — ID-картанын баракчасы.
@@ -22,8 +21,19 @@ export default function IdCardScreen() {
       {/* Астыңкы панель: выступтагы көк тегерек QR + жазуу */}
       <div className="qrsheet">
         <div className="qrsheet__notch">
-          <div className="qrcircle">
-            <QrCode size={64} color="#fff" />
+          <div className="qrcircle" style={{ overflow: "hidden" }}>
+            <img
+              src="/qr-badge.jpg"
+              alt="QR-код"
+              style={{
+                width: "100%",
+                height: "100%",
+                objectFit: "cover",
+                transform: "scale(1.42)",
+                display: "block",
+                pointerEvents: "none",
+              }}
+            />
           </div>
         </div>
         <p className="qrcap">{ID_CARD.qrCaption}</p>
