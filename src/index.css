@@ -493,7 +493,7 @@ button { font-family: inherit; cursor: pointer; }
 }
 
 /* ===== Астыңкы QR панели ===== */
-.page__body { padding-bottom: 170px; } 
+.page__body { padding-bottom: 230px; } 
 
 /* Картанын артындагы бозомтук суу белги (кулпу логотиби) */
 .page__body--mark { position: relative; }
