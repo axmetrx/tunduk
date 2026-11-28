@@ -1,6 +1,6 @@
 /* ===== Жалпы ===== */
 :root {
-  --bg: #0b1324;
+  --bg: #1E1E1E;
   --card: #141c30;
   --card-2: #1b2540;
   --blue: #2563eb;
@@ -63,7 +63,7 @@ button { font-family: inherit; cursor: pointer; }
   border-radius: 50%;
   border: 2px solid #5b9bea;
   background: transparent;
-  transition: background 0.15s, border-color 0.15s;
+  transition: background 0.15s, border-coРlor 0.15s;
 }
 .pin__dot--filled { background: #5b9bea; }
 .pin--error .pin__dot { border-color: #ff6b6b; }
@@ -337,17 +337,22 @@ button { font-family: inherit; cursor: pointer; }
 
 /* ===== ID-КАРТА БАРАКЧАСЫ ===== */
 .page {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
   max-width: 480px;
-  margin: 0 auto;
-  min-height: 100dvh;
+    margin: 0 auto;
+  min-height: 100vh;
 }
 
 /* Жогорку тилке: артка баскычы + борбордо аталыш */
 .pagebar {
+    max-width: 480px;
+      margin: 0 auto;
   position: relative;
   display: flex;
   align-items: center;
-  padding: 14px 16px;
+  padding: 5px 6px;
 }
 .pagebar__back {
   background: none;
@@ -488,7 +493,26 @@ button { font-family: inherit; cursor: pointer; }
 }
 
 /* ===== Астыңкы QR панели ===== */
-.page__body { padding-bottom: 200px; } /* карта панелдин астында калбасын */
+.page__body { padding-bottom: 170px; } 
+
+/* Картанын артындагы бозомтук суу белги (кулпу логотиби) */
+.page__body--mark { position: relative; }
+.page__body--mark::before {
+  content: "";
+  position: absolute;
+  top: -63px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 70%;
+  height: 90px;
+  background-image: url('../public/log.png');
+  background-position: center;
+  background-size: cover;
+  opacity: 0.50;
+  pointer-events: none;
+  z-index:  1 !important;
+}
+.page__body--mark > * { position: relative; z-index: 1; }
 
 .qrsheet {
   position: fixed;

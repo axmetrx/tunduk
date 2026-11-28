@@ -16,7 +16,7 @@ export default function HomeScreen({ onLogout }) {
       <TopBar userName={USER_NAME} />
       <PromoCarousel items={PROMOS} />
       <SearchBar placeholder="Поиск услуг" />
-      <BigButton icon="camera">Мои обращения</BigButton>
+      <BigButton icon="camera">Мои штрафы</BigButton>
       <DocumentsSection idImage={ID_CARD_IMAGE} />
       <ServicesGrid title="Жизненные ситуации" items={SERVICES} />
       <TabBar items={TABS} onProfile={onLogout} />

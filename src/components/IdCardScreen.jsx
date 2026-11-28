@@ -7,10 +7,11 @@ import { ID_CARD } from "../data/content.js";
 // Карта эки беттүү: сүрсө алмашат (SwipeCards).
 export default function IdCardScreen() {
   return (
+    <>
+    <BackHeader title={ID_CARD.title} />
     <div className="page">
-      <BackHeader title={ID_CARD.title} />
 
-      <div className="page__body">
+      <div className="page__body page__body--mark">
         <SwipeCards>
           <img className="idcard-img" src="/card1.png" alt="ID-карта, лицевая сторона" draggable={false} />
           <img className="idcard-img img-2" src="/card2.png" alt="ID-карта, оборотная сторона" draggable={false} />
@@ -28,5 +29,6 @@ export default function IdCardScreen() {
         <p className="qrcap">{ID_CARD.qrCaption}</p>
       </div>
     </div>
+    </>
   );
 }
