@@ -276,7 +276,32 @@ button { font-family: inherit; cursor: pointer; }
 .app {
   max-width: 480px;
   margin: 0 auto;
-  padding: 16px 16px 90px;
+  padding: 16px 16px 96px;
+  animation: pageIn 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes pageIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.bigbtn,
+.tile,
+.doc,
+.list-item,
+.iconbtn,
+.tab,
+.promo__card {
+  transition: transform 0.14s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.14s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+.bigbtn:active,
+.tile:active,
+.doc:active,
+.list-item:active,
+.iconbtn:active,
+.promo__card:active {
+  transform: scale(0.97);
 }
 
 .topbar {
@@ -729,21 +754,72 @@ button { font-family: inherit; cursor: pointer; }
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 4px;
+  gap: 6px;
   margin-top: calc(var(--qr-p) * 14px);
   opacity: calc(max(0, (var(--qr-p) - 0.4) * 1.67));
-  max-height: calc(var(--qr-p) * 90px);
+  max-height: calc(var(--qr-p) * 124px);
   overflow: hidden;
 }
 .qrsheet__otp-label {
   font-size: 13px;
   color: var(--muted);
 }
+.qrsheet__otp-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--card-2);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 6px 14px;
+  color: var(--blue-soft);
+}
 .qrsheet__otp-code {
   font-size: 26px;
   font-weight: 700;
   letter-spacing: 0.14em;
   color: var(--blue-soft);
+}
+.qrsheet__timer-bar {
+  width: 180px;
+  height: 4px;
+  border-radius: 9999px;
+  background: var(--card-2);
+  overflow: hidden;
+}
+.qrsheet__timer-fill {
+  height: 100%;
+  background: var(--blue-soft);
+  border-radius: 9999px;
+  transition: width 0.9s linear;
+}
+.qrsheet__otp-timer {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.profile-hero__info {
+  flex: 1;
+  min-width: 0;
+}
+.profile-hero__pin-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.pin-copy-btn {
+  background: none;
+  border: none;
+  padding: 2px;
+  color: var(--blue-soft);
+  display: grid;
+  place-items: center;
+}
+.app-version {
+  margin: 18px 0 0;
+  text-align: center;
+  font-size: 12px;
+  color: var(--muted);
 }
 
 /* ===== ОБЩИЕ КАРТОЧКИ И ЭКРАНЫ (Документы, Услуги, Профиль, Штрафы) ===== */

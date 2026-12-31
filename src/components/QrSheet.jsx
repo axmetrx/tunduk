@@ -1,21 +1,31 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
+import Icon from "./Icon.jsx";
 
-// QrSheet — Түндүктөгүдөй: QR тегеректи өйдө сүйрөп чоңойтуу.
-// Кыймыл RAF + CSS өзгөрмө --qr-p (0 жабык, 1 ачык).
-
+// QrSheet — Түндүктөгүдөй: QR тегеректи өйдө сүйрөп чоңойтуу + живой временный код (OTP) с таймером.
 const RANGE = 340;
 const OPEN_AT = 0.38;
 const FLING = 0.55;
 const SPRING_K = 0.085;
 const SPRING_DAMP = 0.18;
 const REST = 0.002;
+const OTP_TTL = 60;
 
 function clamp(n, min, max) {
   return Math.min(max, Math.max(min, n));
 }
 
-export default function QrSheet({ caption, hideCaption, otp, otpLabel }) {
+function generateOtp() {
+  const n = Math.floor(100000 + Math.random() * 900000);
+  const s = String(n);
+  return `${s.slice(0, 3)} ${s.slice(3)}`;
+}
+
+export default function QrSheet({ caption, hideCaption, otpLabel = "Временный код доступа" }) {
   const sheetRef = useRef(null);
+  const [otp, setOtp] = useState(generateOtp);
+  const [seconds, setSeconds] = useState(OTP_TTL);
+  const [copied, setCopied] = useState(false);
+
   const st = useRef({
     p: 0,
     v: 0,
@@ -29,6 +39,28 @@ export default function QrSheet({ caption, hideCaption, otp, otpLabel }) {
     raf: 0,
     pointerId: null,
   });
+
+  // Живой 60-секундный таймер временного кода
+  useEffect(() => {
+    const id = setInterval(() => {
+      setSeconds((prev) => {
+        if (prev <= 1) {
+          setOtp(generateOtp());
+          return OTP_TTL;
+        }
+        return prev - 1;
+      });
+    }, 1000);
+    return () => clearInterval(id);
+  }, []);
+
+  const copyOtp = (e) => {
+    e.stopPropagation();
+    const raw = otp.replace(/\s+/g, "");
+    navigator.clipboard?.writeText(raw).catch(() => {});
+    setCopied(true);
+    setTimeout(() => setCopied(false), 1800);
+  };
 
   const page = () => sheetRef.current?.closest(".page");
 
@@ -125,6 +157,9 @@ export default function QrSheet({ caption, hideCaption, otp, otpLabel }) {
     };
   }, []);
 
+  const mm = String(Math.floor(seconds / 60)).padStart(2, "0");
+  const ss = String(seconds % 60).padStart(2, "0");
+
   return (
     <div
       className="qrsheet qrsheet--hint"
@@ -158,7 +193,24 @@ export default function QrSheet({ caption, hideCaption, otp, otpLabel }) {
 
       <div className="qrsheet__otp">
         <span className="qrsheet__otp-label">{otpLabel}</span>
-        <span className="qrsheet__otp-code">{otp}</span>
+        <button
+          type="button"
+          className="qrsheet__otp-btn"
+          onClick={copyOtp}
+          onPointerDown={(e) => e.stopPropagation()}
+        >
+          <span className="qrsheet__otp-code">{otp}</span>
+          <Icon name={copied ? "check" : "copy"} className="ico--sm" />
+        </button>
+        <div className="qrsheet__timer-bar">
+          <div
+            className="qrsheet__timer-fill"
+            style={{ width: `${(seconds / OTP_TTL) * 100}%` }}
+          />
+        </div>
+        <span className="qrsheet__otp-timer">
+          {copied ? "Код скопирован" : `Обновится через ${mm}:${ss}`}
+        </span>
       </div>
     </div>
   );
