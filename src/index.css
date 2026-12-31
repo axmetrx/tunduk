@@ -130,99 +130,103 @@ button { font-family: inherit; cursor: pointer; }
   font-weight: 600;
 }
 
-/* Face ID модалка в стиле iOS */
+/* Face ID в стиле Dynamic Island (черный квадрат сверху + зеленые светящиеся 3D-кольца) */
 .faceid-backdrop {
   position: fixed;
   inset: 0;
-  background: rgba(0, 0, 0, 0.42);
-  display: grid;
-  place-items: center;
+  background: transparent;
   z-index: 200;
-  animation: faceidFade 0.18s ease-out;
-  transition: opacity 0.2s ease;
 }
-.faceid-backdrop--closing {
-  opacity: 0;
-}
-.faceid-card {
-  width: 152px;
-  height: 152px;
-  border-radius: 30px;
-  background: rgba(36, 36, 38, 0.92);
-  backdrop-filter: blur(24px);
-  -webkit-backdrop-filter: blur(24px);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 12px;
-  box-shadow: 0 24px 54px rgba(0, 0, 0, 0.55);
-  animation: faceidCardIn 0.22s cubic-bezier(0.22, 1, 0.36, 1);
-  transition: transform 0.2s ease, opacity 0.2s ease;
-}
-.faceid-card--closing {
-  transform: scale(0.92);
-  opacity: 0;
-}
-.faceid-icon-wrap {
-  width: 64px;
-  height: 64px;
+.faceid-island {
+  position: fixed;
+  top: max(10px, env(safe-area-inset-top));
+  left: 50%;
+  transform: translateX(-50%);
+  width: 140px;
+  height: 140px;
+  border-radius: 38px;
+  background: #000000;
   display: grid;
   place-items: center;
-  color: #0a84ff;
+  box-shadow: 0 14px 40px rgba(0, 0, 0, 0.75);
+  transform-origin: top center;
+  animation: fidIslandIn 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: transform 0.22s cubic-bezier(0.4, 0, 1, 1), opacity 0.22s ease;
 }
-.faceid-svg {
-  width: 62px;
-  height: 62px;
-  overflow: visible;
+.faceid-island--closing {
+  transform: translateX(-50%) scale(0.45, 0.28);
+  opacity: 0;
 }
-.faceid-svg--scan .fid-corners {
-  transform-origin: center;
-  animation: fidBreathe 0.9s ease-in-out infinite;
+
+/* Светящиеся зеленые 3D-кольца */
+.fid-orb {
+  position: relative;
+  width: 78px;
+  height: 78px;
+  perspective: 260px;
+  filter: drop-shadow(0 0 10px rgba(74, 222, 128, 0.85))
+    drop-shadow(0 0 22px rgba(34, 197, 94, 0.55));
 }
-.faceid-svg--scan .fid-face {
-  transform-origin: center;
-  animation: fidLook 0.9s ease-in-out infinite;
+.fid-orb__ring {
+  position: absolute;
+  inset: 6px;
+  border-radius: 50%;
+  border: 3px solid rgba(134, 239, 172, 0.92);
+  box-shadow: inset 0 0 8px rgba(74, 222, 128, 0.65);
 }
-.faceid-svg--done {
-  color: #30d158;
+.fid-orb__ring--1 {
+  animation: fidSpin1 1.3s linear infinite;
 }
-.faceid-svg--done .fid-ring {
+.fid-orb__ring--2 {
+  animation: fidSpin2 1.3s linear infinite;
+}
+.fid-orb__ring--3 {
+  inset: 14px;
+  border-width: 2.5px;
+  border-color: rgba(187, 247, 208, 0.8);
+  animation: fidSpin3 1.3s linear infinite;
+}
+
+.fid-island-check {
+  width: 66px;
+  height: 66px;
+  color: #4ade80;
+  filter: drop-shadow(0 0 10px rgba(74, 222, 128, 0.75));
+}
+.fid-island-check .fid-ring {
   stroke-dasharray: 140;
   stroke-dashoffset: 140;
   transform: rotate(-90deg);
   transform-origin: center;
-  animation: fidDraw 0.32s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  animation: fidDraw 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
-.faceid-svg--done .fid-check {
+.fid-island-check .fid-check {
   stroke-dasharray: 42;
   stroke-dashoffset: 42;
-  animation: fidDraw 0.24s cubic-bezier(0.22, 1, 0.36, 1) 0.16s forwards;
+  animation: fidDraw 0.22s cubic-bezier(0.22, 1, 0.36, 1) 0.12s forwards;
 }
-.faceid-label {
-  margin: 0;
-  color: rgba(255, 255, 255, 0.85);
-  font-size: 15px;
-  font-weight: 500;
-  letter-spacing: -0.01em;
+
+@keyframes fidIslandIn {
+  0% {
+    transform: translateX(-50%) scale(0.85, 0.28);
+    opacity: 0.4;
+  }
+  100% {
+    transform: translateX(-50%) scale(1, 1);
+    opacity: 1;
+  }
 }
-@keyframes faceidFade {
-  from { opacity: 0; }
-  to { opacity: 1; }
+@keyframes fidSpin1 {
+  0% { transform: rotateX(68deg) rotateY(18deg) rotateZ(0deg); }
+  100% { transform: rotateX(68deg) rotateY(18deg) rotateZ(360deg); }
 }
-@keyframes faceidCardIn {
-  from { opacity: 0; transform: scale(0.88); }
-  to { opacity: 1; transform: scale(1); }
+@keyframes fidSpin2 {
+  0% { transform: rotateX(18deg) rotateY(68deg) rotateZ(0deg); }
+  100% { transform: rotateX(18deg) rotateY(68deg) rotateZ(-360deg); }
 }
-@keyframes fidBreathe {
-  0%, 100% { transform: scale(1); opacity: 0.92; }
-  50% { transform: scale(1.06); opacity: 1; }
-}
-@keyframes fidLook {
-  0%, 100% { transform: translate(0, 0); }
-  35% { transform: translate(-1.6px, -0.8px); }
-  70% { transform: translate(1.6px, 0.5px); }
+@keyframes fidSpin3 {
+  0% { transform: rotateX(52deg) rotateY(-48deg) rotateZ(0deg); }
+  100% { transform: rotateX(52deg) rotateY(-48deg) rotateZ(360deg); }
 }
 @keyframes fidDraw {
   to { stroke-dashoffset: 0; }
