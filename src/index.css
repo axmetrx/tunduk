@@ -472,16 +472,6 @@ button { font-family: inherit; cursor: pointer; }
   scrollbar-width: none;
   margin-bottom: 16px;
 }
-.promo::-webkit-scrollbar {
-  display: none;
-}
-.promo__card {
-  scroll-snap-align: start;
-}
-  margin-bottom: 16px;
-  scrollbar-width: none;
-  scroll-snap-type: x mandatory; /* бир карточкага такалып токтойт */
-}
 .promo::-webkit-scrollbar { display: none; }
 .promo__card {
   flex: 0 0 46%;
