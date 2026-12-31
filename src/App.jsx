@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 import usePinLock from "./hooks/usePinLock.js";
 import IconSprite from "./components/IconSprite.jsx";
+import OfflineBanner from "./components/OfflineBanner.jsx";
 import LockScreen from "./components/LockScreen.jsx";
 import HomeScreen from "./components/HomeScreen.jsx";
 import IdCardScreen from "./components/IdCardScreen.jsx";
@@ -35,6 +36,7 @@ export default function App() {
   return (
     <>
       <IconSprite />
+      <OfflineBanner />
 
       {pin.unlocked ? (
         <BrowserRouter>

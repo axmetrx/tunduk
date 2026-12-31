@@ -1,4 +1,5 @@
 import { useState, useEffect, useCallback } from "react";
+import { haptic } from "../utils/haptics.js";
 
 // ============================================================
 //  usePinLock — экран-замактын бүт логикасы бир жерде.
@@ -28,6 +29,7 @@ export default function usePinLock(password) {
 
   // Ачуу (туура пароль)
   const unlock = useCallback(() => {
+    haptic(14);
     try { sessionStorage.setItem(SESSION_KEY, "1"); } catch {}
     setUnlocked(true);
     setManualLock(false);
@@ -46,6 +48,7 @@ export default function usePinLock(password) {
 
   // Сан кошуу
   const addDigit = useCallback((digit) => {
+    haptic(8);
     setError(false);
     setEntered((prev) => (prev.length >= pinLength ? prev : prev + digit));
   }, [pinLength]);
@@ -69,6 +72,7 @@ export default function usePinLock(password) {
       if (entered === password) {
         unlock();
       } else {
+        haptic([24, 45, 24]);
         setError(true);
         setTimeout(() => {
           setError(false);
