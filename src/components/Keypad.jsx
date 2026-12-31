@@ -13,8 +13,8 @@ export default function Keypad({ onDigit, onDelete, onBio }) {
         </KeypadButton>
       ))}
 
-      <KeypadButton action onClick={onBio} aria-label="Вход по отпечатку">
-        <FingerprintIcon />
+      <KeypadButton action onClick={onBio} aria-label="Вход по Face ID">
+        <FaceIdIcon />
       </KeypadButton>
 
       <KeypadButton onClick={() => onDigit("0")}>0</KeypadButton>
@@ -26,18 +26,19 @@ export default function Keypad({ onDigit, onDelete, onBio }) {
   );
 }
 
-// Манжа изи (концентрдик сызыктар)
-function FingerprintIcon() {
+// Face ID иконка
+function FaceIdIcon() {
   return (
     <svg className="key__icon key__icon--fp" viewBox="0 0 24 24" fill="none"
-      stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" aria-hidden="true">
-      <path d="M5.2 6.3A9 9 0 0 1 18.8 6.3" />
-      <path d="M3.6 10.2a9.2 9.2 0 0 1 16.8 0" />
-      <path d="M6.3 19.4c-1-1.8-1.5-3.8-1.3-5.9a7 7 0 0 1 14 .4c0 .9-.1 1.8-.3 2.7" />
-      <path d="M9.2 21.3C7.9 19.6 7.3 17.5 7.6 15.4a4.4 4.4 0 0 1 8.8.4c0 1.8-.3 3.5-.9 5.1" />
-      <path d="M12 13.7c-.2 3 .4 5.4 2 7.6" />
-      <path d="M18.5 20.2c.3-.7.5-1.4.6-2.1" />
-      <path d="M12.7 21.6c-1.3-1.9-1.9-4.1-1.7-6.4" />
+      stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M4 8V6a2 2 0 0 1 2-2h2" />
+      <path d="M16 4h2a2 2 0 0 1 2 2v2" />
+      <path d="M20 16v2a2 2 0 0 1-2 2h-2" />
+      <path d="M8 20H6a2 2 0 0 1-2-2v-2" />
+      <path d="M9 9v1.5" />
+      <path d="M15 9v1.5" />
+      <path d="M12 9v3.5a1 1 0 0 1-1 1h-.5" />
+      <path d="M9 16a4 4 0 0 0 6 0" />
     </svg>
   );
 }

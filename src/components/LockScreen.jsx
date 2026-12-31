@@ -1,12 +1,16 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef, useCallback } from "react";
 import PinDots from "./PinDots.jsx";
 import Keypad from "./Keypad.jsx";
+import {
+  authenticateWithFaceId,
+  hasFaceIdCredential,
+  isFaceIdSupported,
+} from "../utils/faceId.js";
 
-// LockScreen — ПИН-код киргизүү экраны. Бүт логика usePinLock хукта,
-// бул компонент аны көрсөтөт гана.
+// LockScreen — ПИН-код жана Face ID киргизүү экраны.
 export default function LockScreen({ pin, hint }) {
-  // Кыска билдирүү (манжа изи / калыбына келтирүү үчүн)
   const [notice, setNotice] = useState("");
+  const bioBusy = useRef(false);
 
   useEffect(() => {
     if (!notice) return;
@@ -14,7 +18,41 @@ export default function LockScreen({ pin, hint }) {
     return () => clearTimeout(t);
   }, [notice]);
 
-  const onBio = () => setNotice("Вход по отпечатку недоступен в браузере");
+  const runFaceId = useCallback(async (isAuto = false) => {
+    if (bioBusy.current) return;
+    bioBusy.current = true;
+    try {
+      const res = await authenticateWithFaceId();
+      if (res.ok) {
+        pin.unlock();
+        return;
+      }
+      if (res.reason === "unsupported") {
+        if (!isAuto) setNotice("Face ID недоступен на этом устройстве");
+      } else if (res.reason === "cancelled") {
+        setNotice(isAuto ? "Нажмите на иконку Face ID для входа" : "Вход по Face ID отменён");
+      } else if (!isAuto) {
+        setNotice("Не удалось войти по Face ID");
+      }
+    } finally {
+      bioBusy.current = false;
+    }
+  }, [pin]);
+
+  // Автоматически запрашиваем Face ID при открытии PWA, если он уже настроен
+  useEffect(() => {
+    let active = true;
+    (async () => {
+      if (!hasFaceIdCredential()) return;
+      const supported = await isFaceIdSupported();
+      if (active && supported) {
+        runFaceId(true);
+      }
+    })();
+    return () => { active = false; };
+  }, [runFaceId]);
+
+  const onBio = () => runFaceId(false);
   const onRestore = () => setNotice(`Демо ПИН-код: ${hint}`);
 
   return (
