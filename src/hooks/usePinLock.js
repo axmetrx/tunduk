@@ -24,11 +24,13 @@ export default function usePinLock(password) {
 
   const [entered, setEntered] = useState(""); // киргизилген сандар
   const [error, setError] = useState(false); // ката болдубу
+  const [manualLock, setManualLock] = useState(false); // кол менен чыкканда кайра авто-кирбесин
 
   // Ачуу (туура пароль)
   const unlock = useCallback(() => {
     try { sessionStorage.setItem(SESSION_KEY, "1"); } catch {}
     setUnlocked(true);
+    setManualLock(false);
     setEntered("");
     setError(false);
   }, []);
@@ -37,6 +39,7 @@ export default function usePinLock(password) {
   const lock = useCallback(() => {
     try { sessionStorage.removeItem(SESSION_KEY); } catch {}
     setUnlocked(false);
+    setManualLock(true);
     setEntered("");
     setError(false);
   }, []);
@@ -90,6 +93,7 @@ export default function usePinLock(password) {
 
   return {
     unlocked,
+    manualLock,
     entered,
     error,
     pinLength,
