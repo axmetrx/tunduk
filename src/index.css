@@ -462,9 +462,22 @@ button { font-family: inherit; cursor: pointer; }
   border-radius: 8px; display: grid; place-items: center;
 }
 
-/* Промо */
+/* Промо — плавный горизонтальный скролл с привязкой */
 .promo {
-  display: flex; gap: 12px; overflow-x: auto;
+  display: flex;
+  gap: 12px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  margin-bottom: 16px;
+}
+.promo::-webkit-scrollbar {
+  display: none;
+}
+.promo__card {
+  scroll-snap-align: start;
+}
   margin-bottom: 16px;
   scrollbar-width: none;
   scroll-snap-type: x mandatory; /* бир карточкага такалып токтойт */
@@ -947,6 +960,82 @@ button { font-family: inherit; cursor: pointer; }
   text-align: center;
   font-size: 12px;
   color: var(--muted);
+}
+
+/* Переключатель iOS-стиля в Профиле */
+.switch {
+  position: relative;
+  width: 48px;
+  height: 28px;
+  border-radius: 9999px;
+  border: none;
+  background: var(--dot-bg);
+  padding: 2px;
+  flex: none;
+  transition: background 0.2s ease;
+}
+.switch--on {
+  background: #34c759;
+}
+.switch__thumb {
+  display: block;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: #ffffff;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.22);
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.switch--on .switch__thumb {
+  transform: translateX(20px);
+}
+
+/* Карточка просмотра отдельного документа */
+.doc-detail-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 18px;
+}
+.doc-detail-card__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+.doc-detail-card__fields {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+.doc-detail-field {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.doc-detail-field__label {
+  font-size: 12px;
+  color: var(--muted);
+}
+.doc-detail-field__value {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text);
+}
+.doc-share-btn {
+  width: 100%;
+  border: 1px solid var(--border);
+  background: var(--card-2);
+  color: var(--blue-soft);
+  border-radius: 14px;
+  padding: 12px 16px;
+  font-size: 15px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
 }
 
 /* ===== ОБЩИЕ КАРТОЧКИ И ЭКРАНЫ (Документы, Услуги, Профиль, Штрафы) ===== */

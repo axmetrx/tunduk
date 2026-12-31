@@ -7,6 +7,7 @@ import LockScreen from "./components/LockScreen.jsx";
 import HomeScreen from "./components/HomeScreen.jsx";
 import IdCardScreen from "./components/IdCardScreen.jsx";
 import DocumentsScreen from "./components/DocumentsScreen.jsx";
+import DocumentDetailScreen from "./components/DocumentDetailScreen.jsx";
 import ServicesScreen from "./components/ServicesScreen.jsx";
 import ProfileScreen from "./components/ProfileScreen.jsx";
 import FinesScreen from "./components/FinesScreen.jsx";
@@ -55,6 +56,7 @@ export default function App() {
               }
             />
             <Route path="/id-card" element={<IdCardScreen />} />
+            <Route path="/document/:id" element={<DocumentDetailScreen />} />
             <Route path="/fines" element={<FinesScreen />} />
             <Route path="/notifications" element={<NotificationsScreen />} />
             <Route path="/help" element={<HelpScreen />} />

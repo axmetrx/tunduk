@@ -18,7 +18,7 @@ export default function DocumentsScreen() {
             key={doc.id}
             type="button"
             className="list-item"
-            onClick={() => navigate(doc.route || "/id-card")}
+            onClick={() => navigate(doc.route || `/document/${doc.id}`)}
           >
             <span className="list-item__ico">
               <Icon name={doc.icon} />
