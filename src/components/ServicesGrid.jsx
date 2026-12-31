@@ -1,14 +1,20 @@
 import SectionTitle from "./SectionTitle.jsx";
 import ServiceTile from "./ServiceTile.jsx";
 
-// ServicesGrid — плиткалардын тору. items тизмесинен өзү түзөт.
-export default function ServicesGrid({ title, items }) {
+export default function ServicesGrid({ title, items, onSelect }) {
   return (
     <>
       <SectionTitle>{title}</SectionTitle>
       <div className="grid">
         {items.map((s) => (
-          <ServiceTile key={s.name} img={s.img} icon={s.icon} name={s.name} meta={s.meta} />
+          <ServiceTile
+            key={s.name}
+            img={s.img}
+            icon={s.icon}
+            name={s.name}
+            meta={s.meta}
+            onClick={() => onSelect?.(s)}
+          />
         ))}
       </div>
     </>

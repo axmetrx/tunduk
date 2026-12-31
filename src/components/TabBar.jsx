@@ -1,10 +1,15 @@
-import { useState } from "react";
+import { useNavigate } from "react-router-dom";
 import TabItem from "./TabItem.jsx";
 
-// TabBar — астыңкы меню. Активдүү пунктту өзү эстейт.
-// "Профиль" басылса — onProfile (чыгуу) чакырылат.
-export default function TabBar({ items, onProfile }) {
-  const [active, setActive] = useState(items[0]?.id);
+const ROUTES = {
+  home: "/",
+  docs: "/documents",
+  services: "/services",
+  profile: "/profile",
+};
+
+export default function TabBar({ items, activeTab = "home" }) {
+  const navigate = useNavigate();
 
   return (
     <nav className="tabbar">
@@ -13,11 +18,8 @@ export default function TabBar({ items, onProfile }) {
           key={tab.id}
           icon={tab.icon}
           label={tab.label}
-          active={active === tab.id}
-          onClick={() => {
-            setActive(tab.id);
-            if (tab.id === "profile" && onProfile) onProfile();
-          }}
+          active={activeTab === tab.id}
+          onClick={() => navigate(ROUTES[tab.id] || "/")}
         />
       ))}
     </nav>

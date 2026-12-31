@@ -1,17 +1,30 @@
 import Icon from "./Icon.jsx";
 
-// SearchBar — издөө талаасы (лупа + QR иконкасы менен).
-export default function SearchBar({ placeholder }) {
+export default function SearchBar({ placeholder, value, onChange, onSubmit, onQrClick }) {
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    onSubmit?.(value || "");
+  };
+
   return (
-    <div className="search">
+    <form className="search" onSubmit={handleSubmit}>
       <Icon name="search" className="search__icon" />
       <input
         className="search__input"
         type="search"
         placeholder={placeholder}
         aria-label="Поиск"
+        value={value}
+        onChange={onChange ? (e) => onChange(e.target.value) : undefined}
       />
-      <Icon name="qr" className="search__qr" />
-    </div>
+      <button
+        type="button"
+        onClick={onQrClick}
+        aria-label="QR"
+        style={{ background: "none", border: "none", padding: 0, display: "grid", placeItems: "center" }}
+      >
+        <Icon name="qr" className="search__qr" />
+      </button>
+    </form>
   );
 }
