@@ -5,7 +5,7 @@ import Keypad from "./Keypad.jsx";
 // LockScreen — ПИН-код жана Face ID киргизүү экраны.
 export default function LockScreen({ pin, hint }) {
   const [notice, setNotice] = useState("");
-  const [faceState, setFaceState] = useState("idle"); // idle | scanning | success
+  const [faceState, setFaceState] = useState("idle"); // idle | scanning | success | closing
   const timers = useRef([]);
 
   const clearFaceTimers = () => {
@@ -22,12 +22,13 @@ export default function LockScreen({ pin, hint }) {
   const startFaceId = useCallback(() => {
     clearFaceTimers();
     setFaceState("scanning");
-    const t1 = setTimeout(() => setFaceState("success"), 900);
-    const t2 = setTimeout(() => {
+    const t1 = setTimeout(() => setFaceState("success"), 780);
+    const t2 = setTimeout(() => setFaceState("closing"), 1280);
+    const t3 = setTimeout(() => {
       setFaceState("idle");
       pin.unlock();
-    }, 1350);
-    timers.current.push(t1, t2);
+    }, 1480);
+    timers.current.push(t1, t2, t3);
   }, [pin]);
 
   const cancelFaceId = () => {
@@ -38,7 +39,7 @@ export default function LockScreen({ pin, hint }) {
   // При входе в PWA сразу запускаем Face ID (если не вышли вручную через Профиль)
   useEffect(() => {
     if (pin.manualLock) return;
-    const t = setTimeout(() => startFaceId(), 180);
+    const t = setTimeout(() => startFaceId(), 160);
     return () => {
       clearTimeout(t);
       clearFaceTimers();
@@ -73,35 +74,38 @@ export default function LockScreen({ pin, hint }) {
       </button>
 
       {faceState !== "idle" && (
-        <div className="faceid-backdrop" role="dialog" aria-modal="true" aria-label="Face ID">
-          <div className={`faceid-card faceid-card--${faceState}`}>
+        <div
+          className={`faceid-backdrop faceid-backdrop--${faceState}`}
+          role="dialog"
+          aria-modal="true"
+          aria-label="Face ID"
+          onClick={cancelFaceId}
+        >
+          <div
+            className={`faceid-card faceid-card--${faceState}`}
+            onClick={(e) => e.stopPropagation()}
+          >
             <div className="faceid-icon-wrap">
               {faceState === "scanning" ? (
-                <svg className="faceid-svg" viewBox="0 0 48 48" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round">
-                  <path d="M8 16v-4a4 4 0 0 1 4-4h4" />
-                  <path d="M32 8h4a4 4 0 0 1 4 4v4" />
-                  <path d="M40 32v4a4 4 0 0 1-4 4h-4" />
-                  <path d="M16 40h-4a4 4 0 0 1-4-4v-4" />
-                  <path d="M18 18v3" />
-                  <path d="M30 18v3" />
-                  <path d="M24 18v7a2 2 0 0 1-2 2h-1" />
-                  <path d="M18 32a8 8 0 0 0 12 0" />
+                <svg className="faceid-svg faceid-svg--scan" viewBox="0 0 64 64" fill="none" stroke="currentColor" strokeWidth="3.2" strokeLinecap="round" strokeLinejoin="round">
+                  {/* 4 уголка рамки Face ID */}
+                  <path className="fid-corners" d="M10 21v-6a5 5 0 0 1 5-5h6M43 10h6a5 5 0 0 1 5 5v6M54 43v6a5 5 0 0 1-5 5h-6M21 54h-6a5 5 0 0 1-5-5v-6" />
+                  {/* Глаза, нос и улыбка — плавно двигаются при сканировании */}
+                  <g className="fid-face">
+                    <path d="M23 23v4.5" />
+                    <path d="M41 23v4.5" />
+                    <path d="M32 23v10.5a2.5 2.5 0 0 1-2.5 2.5H28" />
+                    <path d="M23 41.5a11 11 0 0 0 18 0" />
+                  </g>
                 </svg>
               ) : (
-                <svg className="faceid-svg faceid-svg--check" viewBox="0 0 48 48" fill="none" stroke="currentColor" strokeWidth="3.2" strokeLinecap="round" strokeLinejoin="round">
-                  <circle cx="24" cy="24" r="18" />
-                  <path d="M16 24.5l5.5 5.5L33 18.5" />
+                <svg className="faceid-svg faceid-svg--done" viewBox="0 0 64 64" fill="none" stroke="currentColor" strokeWidth="3.4" strokeLinecap="round" strokeLinejoin="round">
+                  <circle className="fid-ring" cx="32" cy="32" r="22" />
+                  <path className="fid-check" d="M21 33l7.5 7.5L43 24.5" />
                 </svg>
               )}
             </div>
-            <p className="faceid-label">
-              {faceState === "scanning" ? "Face ID" : "Распознано"}
-            </p>
-            {faceState === "scanning" && (
-              <button type="button" className="faceid-cancel" onClick={cancelFaceId}>
-                Отмена
-              </button>
-            )}
+            <p className="faceid-label">Face ID</p>
           </div>
         </div>
       )}
